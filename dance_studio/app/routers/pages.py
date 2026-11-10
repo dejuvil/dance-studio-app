@@ -14,7 +14,7 @@ lessons = [
         "name": "High Heels",
         "teacher": "Анна Смирнова",
         "studio": "Студия на Тверской",
-        "date": "10 ноября",
+        "date": "2026-11-10",
         "time": "18:00 – 19:00",
         "level": "Средний",
         "description": "Танцевальное направление на каблуках, сочетающее пластику, технику и выразительность."
@@ -24,7 +24,7 @@ lessons = [
         "name": "Strip Dance",
         "teacher": "Мария Иванова",
         "studio": "Студия на Арбате",
-        "date": "10 ноября",
+        "date": "2026-11-10",
         "time": "19:00 – 20:00",
         "level": "Начальный",
         "description": "Занятие, направленное на развитие пластики, координации и уверенности в движениях."
@@ -34,7 +34,7 @@ lessons = [
         "name": "Contemporary",
         "teacher": "Екатерина Волкова",
         "studio": "Студия на Тверской",
-        "date": "11 ноября",
+        "date": "2026-11-11",
         "time": "17:00 – 18:30",
         "level": "Продвинутый",
         "description": "Современная хореография, работа с телом, пространством и музыкальностью."
@@ -44,10 +44,40 @@ lessons = [
         "name": "Jazz Funk",
         "teacher": "Александра Петрова",
         "studio": "Студия на Арбате",
-        "date": "11 ноября",
+        "date": "2026-11-11",
         "time": "19:00 – 20:00",
         "level": "Средний",
         "description": "Энергичное танцевальное направление с элементами джаза и хип-хопа."
+    },
+    {
+        "id": 5,
+        "name": "Dancehall",
+        "teacher": "Ольга Морозова",
+        "studio": "Студия на Тверской",
+        "date": "2026-11-12",
+        "time": "18:00 – 19:30",
+        "level": "Начальный",
+        "description": "Яркое танцевальное направление с ямайскими ритмами и выразительными движениями."
+    },
+    {
+        "id": 6,
+        "name": "Stretching",
+        "teacher": "Елена Кузнецова",
+        "studio": "Студия на Арбате",
+        "date": "2026-11-13",
+        "time": "12:00 – 13:00",
+        "level": "Любой",
+        "description": "Занятие для развития гибкости, подвижности и расслабления мышц."
+    },
+    {
+        "id": 7,
+        "name": "High Heels",
+        "teacher": "Анна Смирнова",
+        "studio": "Студия на Тверской",
+        "date": "2026-11-14",
+        "time": "16:00 – 17:00",
+        "level": "Средний",
+        "description": "Работа над техникой, пластикой и танцевальными комбинациями."
     }
 ]
 
@@ -62,7 +92,7 @@ async def home(request: Request):
     )
 
 
-# Страница конкретного занятия
+# Страница занятия
 @router.get("/lessons/{lesson_id}")
 async def lesson_detail(request: Request, lesson_id: int):
 
@@ -72,7 +102,10 @@ async def lesson_detail(request: Request, lesson_id: int):
     )
 
     if lesson is None:
-        raise HTTPException(status_code=404, detail="Занятие не найдено")
+        raise HTTPException(
+            status_code=404,
+            detail="Занятие не найдено"
+        )
 
     return templates.TemplateResponse(
         request=request,

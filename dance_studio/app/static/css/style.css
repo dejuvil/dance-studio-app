@@ -272,3 +272,241 @@ a {
     }
 
 }
+
+
+/* Календарь и расписание */
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+
+/* Блок календаря */
+
+.calendar {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.calendar__header h3 {
+    font-size: 18px;
+}
+
+.calendar__navigation {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar__nav-button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1eafd;
+    color: #9461e8;
+    font-size: 23px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calendar__nav-button:hover {
+    background: #e4d5fa;
+}
+
+
+/* Дни недели */
+
+.calendar__weekdays,
+.calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar__weekdays {
+    margin-bottom: 12px;
+}
+
+.calendar__weekdays div {
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    padding: 8px 0;
+}
+
+
+/* Ячейки календаря */
+
+.calendar__day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 1;
+
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+
+    color: #333;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calendar__day:hover {
+    background: #f1eafd;
+}
+
+.calendar__day--selected {
+    background: #9461e8;
+    color: #ffffff;
+}
+
+.calendar__day--selected:hover {
+    background: #8050d1;
+}
+
+.calendar__day--today:not(.calendar__day--selected) {
+    border: 1px solid #9461e8;
+}
+
+.calendar__day--has-lessons::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+    background: #9461e8;
+}
+
+.calendar__day--selected.calendar__day--has-lessons::after {
+    background: #ffffff;
+}
+
+
+/* Легенда */
+
+.calendar__legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+
+    color: #888;
+    font-size: 11px;
+}
+
+.calendar__legend-dot {
+    width: 7px;
+    height: 7px;
+    background: #9461e8;
+    border-radius: 50%;
+}
+
+
+/* Расписание выбранного дня */
+
+.day-schedule__header {
+    margin-bottom: 25px;
+}
+
+.day-schedule__header h3 {
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+
+/* Карточки расписания */
+
+.day-schedule .schedule__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* Сообщение об отсутствии занятий */
+
+.schedule__empty {
+    padding: 55px 20px;
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+}
+
+.schedule__empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #9461e8;
+    font-size: 24px;
+}
+
+.schedule__empty h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.schedule__empty p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Адаптация календаря */
+
+@media (max-width: 950px) {
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .calendar {
+        max-width: 450px;
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .day-schedule .schedule__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar {
+        padding: 18px;
+    }
+
+    .calendar__day {
+        font-size: 12px;
+    }
+
+}

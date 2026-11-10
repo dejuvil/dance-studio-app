@@ -3,10 +3,14 @@
 
 {% block content %}
 
+<!-- Приветственный блок -->
+
 <section class="hero">
     <div class="hero__content">
 
-        <p class="hero__label">ТАНЦУЙ. РАЗВИВАЙСЯ. ВДОХНОВЛЯЙ.</p>
+        <p class="hero__label">
+            ТАНЦУЙ. РАЗВИВАЙСЯ. ВДОХНОВЛЯЙ.
+        </p>
 
         <h1 class="hero__title">
             Найди свой <span>ритм</span>
@@ -25,12 +29,17 @@
 </section>
 
 
+<!-- Календарь и расписание -->
+
 <section class="schedule" id="schedule">
 
     <div class="section-heading">
 
         <div>
-            <p class="section-heading__label">НАШИ ЗАНЯТИЯ</p>
+            <p class="section-heading__label">
+                НАШИ ЗАНЯТИЯ
+            </p>
+
             <h2>Расписание</h2>
         </div>
 
@@ -41,49 +50,168 @@
     </div>
 
 
-    <div class="schedule__grid">
+    <div class="calendar-layout">
 
-        {% for lesson in lessons %}
+        <!-- Календарь -->
 
-        <a href="/lessons/{{ lesson.id }}" class="lesson-card">
+        <div class="calendar">
 
-            <div class="lesson-card__top">
+            <div class="calendar__header">
 
-                <span class="lesson-card__level">
-                    {{ lesson.level }}
-                </span>
-
-                <span class="lesson-card__arrow">↗</span>
-
-            </div>
-
-            <div class="lesson-card__content">
-
-                <p class="lesson-card__date">
-                    {{ lesson.date }} · {{ lesson.time }}
-                </p>
-
-                <h3 class="lesson-card__title">
-                    {{ lesson.name }}
+                <h3 id="calendar-month">
+                    Ноябрь 2026
                 </h3>
 
-                <p class="lesson-card__teacher">
-                    Преподаватель: {{ lesson.teacher }}
-                </p>
+                <div class="calendar__navigation">
 
-                <p class="lesson-card__studio">
-                    {{ lesson.studio }}
+                    <button
+                        type="button"
+                        class="calendar__nav-button"
+                        id="prev-month"
+                        aria-label="Предыдущий месяц">
+                        &#8249;
+                    </button>
+
+                    <button
+                        type="button"
+                        class="calendar__nav-button"
+                        id="next-month"
+                        aria-label="Следующий месяц">
+                        &#8250;
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Названия дней недели -->
+
+            <div class="calendar__weekdays">
+
+                <div>Пн</div>
+                <div>Вт</div>
+                <div>Ср</div>
+                <div>Чт</div>
+                <div>Пт</div>
+                <div>Сб</div>
+                <div>Вс</div>
+
+            </div>
+
+
+            <!-- Дни календаря создаются через JavaScript -->
+
+            <div class="calendar__days" id="calendar-days">
+            </div>
+
+
+            <div class="calendar__legend">
+
+                <span class="calendar__legend-dot"></span>
+
+                <span>Есть занятия</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Расписание выбранного дня -->
+
+        <div class="day-schedule">
+
+            <div class="day-schedule__header">
+
+                <div>
+                    <p class="section-heading__label">
+                        ВЫБРАННАЯ ДАТА
+                    </p>
+
+                    <h3 id="selected-date">
+                        Расписание
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <!-- Карточки занятий -->
+
+            <div class="schedule__grid">
+
+                {% for lesson in lessons %}
+
+                <a
+                    href="/lessons/{{ lesson.id }}"
+                    class="lesson-card"
+                    data-date="{{ lesson.date }}">
+
+                    <div class="lesson-card__top">
+
+                        <span class="lesson-card__level">
+                            {{ lesson.level }}
+                        </span>
+
+                        <span class="lesson-card__arrow">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="lesson-card__content">
+
+                        <p class="lesson-card__date">
+                            {{ lesson.time }}
+                        </p>
+
+                        <h3 class="lesson-card__title">
+                            {{ lesson.name }}
+                        </h3>
+
+                        <p class="lesson-card__teacher">
+                            Преподаватель: {{ lesson.teacher }}
+                        </p>
+
+                        <p class="lesson-card__studio">
+                            {{ lesson.studio }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="lesson-card__bottom">
+                        Подробнее о занятии
+                    </div>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Если занятий нет -->
+
+            <div
+                class="schedule__empty"
+                id="empty-message"
+                style="display: none;">
+
+                <div class="schedule__empty-icon">
+                    <span>✦</span>
+                </div>
+
+                <h3>На этот день занятий нет</h3>
+
+                <p>
+                    Попробуй выбрать другую дату в календаре.
                 </p>
 
             </div>
 
-            <div class="lesson-card__bottom">
-                Подробнее о занятии
-            </div>
-
-        </a>
-
-        {% endfor %}
+        </div>
 
     </div>
 

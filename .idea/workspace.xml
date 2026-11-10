@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Заново -)">
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Расписание">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/home.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +107,14 @@
       <option name="project" value="LOCAL" />
       <updated>1794318632028</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Расписание">
+      <created>1794319600219</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1794319600219</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,6 +134,7 @@
     <MESSAGE value="Добавлены базовые стили" />
     <MESSAGE value="Регистрация пользователя" />
     <MESSAGE value="Заново -)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Заново -)" />
+    <MESSAGE value="Расписание" />
+    <option name="LAST_COMMIT_MESSAGE" value="Расписание" />
   </component>
 </project>
