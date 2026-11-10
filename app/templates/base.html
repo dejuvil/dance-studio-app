@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Сеть танцевальных студий{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="/">Главная</a>
+        <a href="/schedule">Расписание</a>
+        <a href="/guest">Кабинет</a>
+        <a href="/admin">Админка</a>
+        <a href="/reports">Отчёты</a>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>
