@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dance Studio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header__container">
+
+            <a href="/" class="logo">
+                DANCE<span>STUDIO</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="/" class="navigation__link">Расписание</a>
+                <a href="/profile" class="navigation__link">Личный кабинет</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Dance Studio. Все права защищены.</p>
+    </footer>
+
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+</body>
+</html>

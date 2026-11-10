@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero__content">
+
+        <p class="hero__label">ТАНЦУЙ. РАЗВИВАЙСЯ. ВДОХНОВЛЯЙ.</p>
+
+        <h1 class="hero__title">
+            Найди свой <span>ритм</span>
+        </h1>
+
+        <p class="hero__description">
+            Открывай новые направления, развивайся
+            и находи вдохновение в танце.
+        </p>
+
+        <a href="#schedule" class="hero__button">
+            Смотреть расписание
+        </a>
+
+    </div>
+</section>
+
+
+<section class="schedule" id="schedule">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="section-heading__label">НАШИ ЗАНЯТИЯ</p>
+            <h2>Расписание</h2>
+        </div>
+
+        <p class="section-heading__description">
+            Выбирай направление и подходящее время
+        </p>
+
+    </div>
+
+
+    <div class="schedule__grid">
+
+        {% for lesson in lessons %}
+
+        <a href="/lessons/{{ lesson.id }}" class="lesson-card">
+
+            <div class="lesson-card__top">
+
+                <span class="lesson-card__level">
+                    {{ lesson.level }}
+                </span>
+
+                <span class="lesson-card__arrow">↗</span>
+
+            </div>
+
+            <div class="lesson-card__content">
+
+                <p class="lesson-card__date">
+                    {{ lesson.date }} · {{ lesson.time }}
+                </p>
+
+                <h3 class="lesson-card__title">
+                    {{ lesson.name }}
+                </h3>
+
+                <p class="lesson-card__teacher">
+                    Преподаватель: {{ lesson.teacher }}
+                </p>
+
+                <p class="lesson-card__studio">
+                    {{ lesson.studio }}
+                </p>
+
+            </div>
+
+            <div class="lesson-card__bottom">
+                Подробнее о занятии
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
