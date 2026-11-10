@@ -5,3 +5,10 @@ jinja2==3.1.5
 python-multipart==0.0.20
 passlib[bcrypt]==1.7.4
 python-dotenv==1.0.1
+fastapi
+uvicorn
+sqlalchemy
+jinja2
+python-multipart
+passlib
+itsdangerous
