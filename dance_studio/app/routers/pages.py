@@ -112,3 +112,11 @@ async def lesson_detail(request: Request, lesson_id: int):
         name="lesson_detail.html",
         context={"lesson": lesson}
     )
+# Страница личного кабинета
+@router.get("/profile")
+async def profile(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="profile.html",
+        context={}
+    )

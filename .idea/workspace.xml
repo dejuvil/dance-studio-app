@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Расписание">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Кликабельное расписание плюс календарь">
       <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -114,7 +111,14 @@
       <option name="project" value="LOCAL" />
       <updated>1794319600219</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Кликабельное расписание плюс календарь">
+      <created>1794320074986</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1794320074986</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -135,6 +139,7 @@
     <MESSAGE value="Регистрация пользователя" />
     <MESSAGE value="Заново -)" />
     <MESSAGE value="Расписание" />
-    <option name="LAST_COMMIT_MESSAGE" value="Расписание" />
+    <MESSAGE value="Кликабельное расписание плюс календарь" />
+    <option name="LAST_COMMIT_MESSAGE" value="Кликабельное расписание плюс календарь" />
   </component>
 </project>
