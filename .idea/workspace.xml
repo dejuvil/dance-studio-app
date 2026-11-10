@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Кликабельное расписание плюс календарь">
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" afterDir="false" />
-    </list>
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет страница. Кликабельное расписание" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -118,7 +115,14 @@
       <option name="project" value="LOCAL" />
       <updated>1794320074986</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Личный кабинет страница. Кликабельное расписание">
+      <created>1794320623340</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1794320623340</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -140,6 +144,7 @@
     <MESSAGE value="Заново -)" />
     <MESSAGE value="Расписание" />
     <MESSAGE value="Кликабельное расписание плюс календарь" />
-    <option name="LAST_COMMIT_MESSAGE" value="Кликабельное расписание плюс календарь" />
+    <MESSAGE value="Личный кабинет страница. Кликабельное расписание" />
+    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет страница. Кликабельное расписание" />
   </component>
 </project>
