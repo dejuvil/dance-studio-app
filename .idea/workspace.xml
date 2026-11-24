@@ -4,19 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет страница. Кликабельное расписание">
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/services/seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/database/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/database/database.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/models/lesson.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/lesson.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/home.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/requirements.txt" afterDir="false" />
-    </list>
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -134,7 +122,14 @@
       <option name="project" value="LOCAL" />
       <updated>1794320623340</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="БД с расписанием. Цикличное расписание, заполненное на 3 месяца">
+      <created>1795509083522</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1795509083522</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -157,6 +152,7 @@
     <MESSAGE value="Расписание" />
     <MESSAGE value="Кликабельное расписание плюс календарь" />
     <MESSAGE value="Личный кабинет страница. Кликабельное расписание" />
-    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет страница. Кликабельное расписание" />
+    <MESSAGE value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
+    <option name="LAST_COMMIT_MESSAGE" value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
   </component>
 </project>
