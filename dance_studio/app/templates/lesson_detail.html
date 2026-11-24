@@ -5,7 +5,10 @@
 
 <section class="schedule">
 
-    <a href="/" class="navigation__link">← Назад к расписанию</a>
+    <a href="/" class="navigation__link">
+        ← Назад к расписанию
+    </a>
+
 
     <div style="margin-top: 40px; max-width: 700px;">
 
@@ -13,35 +16,59 @@
             ИНФОРМАЦИЯ О ЗАНЯТИИ
         </p>
 
-        <h1 style="font-size: 42px; margin-bottom: 25px;">
+
+        <h1 style="
+            font-size: 42px;
+            margin-bottom: 25px;
+        ">
             {{ lesson.name }}
         </h1>
 
-        <p style="margin-bottom: 15px;">
-            <strong>Преподаватель:</strong> {{ lesson.teacher }}
-        </p>
 
         <p style="margin-bottom: 15px;">
-            <strong>Студия:</strong> {{ lesson.studio }}
+            <strong>Преподаватель:</strong>
+            {{ lesson.teacher }}
         </p>
+
 
         <p style="margin-bottom: 15px;">
-            <strong>Дата:</strong> {{ lesson.date }}
+            <strong>Уровень:</strong>
+            {{ lesson.level }}
         </p>
+
 
         <p style="margin-bottom: 15px;">
-            <strong>Время:</strong> {{ lesson.time }}
+            <strong>Продолжительность:</strong>
+            {{ lesson.duration_minutes }} минут
         </p>
 
-        <p style="margin-bottom: 25px;">
-            <strong>Уровень:</strong> {{ lesson.level }}
+
+        <p style="margin-bottom: 15px;">
+            <strong>Студия:</strong>
+            Студия на Октябрьской
         </p>
 
-        <h3 style="margin-bottom: 15px;">Описание занятия</h3>
 
-        <p style="color: #666; line-height: 1.8;">
+        <h3 style="margin-top: 35px; margin-bottom: 15px;">
+            Описание занятия
+        </h3>
+
+
+        <p style="
+            color: #666;
+            line-height: 1.8;
+        ">
             {{ lesson.description }}
         </p>
+
+
+        <a
+            href="/#schedule"
+            class="hero__button"
+            style="margin-top: 30px;"
+        >
+            Смотреть расписание
+        </a>
 
     </div>
 

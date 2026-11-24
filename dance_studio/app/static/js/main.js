@@ -2,85 +2,167 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // Элементы календаря
+
     const calendarDays = document.getElementById("calendar-days");
+
     const calendarMonth = document.getElementById("calendar-month");
 
     const prevButton = document.getElementById("prev-month");
+
     const nextButton = document.getElementById("next-month");
 
     const selectedDateTitle = document.getElementById("selected-date");
+
     const emptyMessage = document.getElementById("empty-message");
 
-    // Все карточки занятий
-    const lessonCards = document.querySelectorAll(".lesson-card");
 
-    // Даты занятий
-    const lessonDates = Array.from(lessonCards).map(card => card.dataset.date);
+    // Карточки занятий
 
-    // Текущая дата
-    const today = new Date();
-
-    // Перевод даты в формат YYYY-MM-DD
-    function formatDate(date) {
-
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
-    }
-
-    // Если сегодня нет занятий, выбираем ближайшую дату из расписания
-    let selectedDate = formatDate(today);
-
-    if (!lessonDates.includes(selectedDate) && lessonDates.length > 0) {
-
-        selectedDate = lessonDates.sort()[0];
-
-    }
-
-    // Дата отображаемого месяца
-    let currentMonth = new Date(
-        Number(selectedDate.substring(0, 4)),
-        Number(selectedDate.substring(5, 7)) - 1,
-        1
+    const lessonCards = Array.from(
+        document.querySelectorAll(".lesson-card")
     );
 
 
+    // Даты, на которые назначены занятия
+
+    const lessonDates = new Set(
+        lessonCards.map(card => card.dataset.date)
+    );
+
+
+    // Границы календаря
+
+    const MIN_MONTH = new Date(2026, 10, 1);
+
+    const MAX_MONTH = new Date(2027, 0, 1);
+
+    const MIN_DATE = "2026-11-01";
+
+    const MAX_DATE = "2027-01-31";
+
+
+    // Сегодняшняя дата
+
+    const today = new Date();
+
+
+    // Форматирование даты YYYY-MM-DD
+
+    function formatDate(date) {
+
+        const year = date.getFullYear();
+
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+
     // Названия месяцев
+
     const monthNames = [
-        "Январь", "Февраль", "Март",
-        "Апрель", "Май", "Июнь",
-        "Июль", "Август", "Сентябрь",
-        "Октябрь", "Ноябрь", "Декабрь"
+
+        "Январь",
+        "Февраль",
+        "Март",
+        "Апрель",
+        "Май",
+        "Июнь",
+        "Июль",
+        "Август",
+        "Сентябрь",
+        "Октябрь",
+        "Ноябрь",
+        "Декабрь"
+
     ];
 
 
-    // Отображение выбранной даты
-    function updateSchedule() {
+    // Выбор первоначальной даты
+
+    const todayString = formatDate(today);
+
+    let selectedDate;
+
+    if (
+        todayString >= MIN_DATE &&
+        todayString <= MAX_DATE &&
+        lessonDates.has(todayString)
+    ) {
+
+        selectedDate = todayString;
+
+    } else {
+
+        selectedDate = MIN_DATE;
+
+    }
+
+
+    // Текущий отображаемый месяц
+
+    let currentMonth = new Date(
+
+        Number(selectedDate.substring(0, 4)),
+
+        Number(selectedDate.substring(5, 7)) - 1,
+
+        1
+
+    );
+
+
+    // Формирование заголовка выбранной даты
+
+    function updateSelectedDateTitle() {
+
+        const parts = selectedDate.split("-");
 
         const selected = new Date(
-            Number(selectedDate.substring(0, 4)),
-            Number(selectedDate.substring(5, 7)) - 1,
-            Number(selectedDate.substring(8, 10))
+
+            Number(parts[0]),
+
+            Number(parts[1]) - 1,
+
+            Number(parts[2])
+
         );
 
         selectedDateTitle.textContent = selected.toLocaleDateString(
+
             "ru-RU",
+
             {
+
                 day: "numeric",
+
                 month: "long",
+
                 weekday: "long"
+
             }
+
         );
 
+    }
+
+
+    // Отображение занятий выбранного дня
+
+    function updateSchedule() {
+
         let visibleCount = 0;
+
 
         lessonCards.forEach(card => {
 
             if (card.dataset.date === selectedDate) {
 
                 card.style.display = "flex";
+
                 visibleCount++;
 
             } else {
@@ -91,42 +173,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // Показываем сообщение, если занятий нет
+
+        // Если занятий нет
+
         emptyMessage.style.display =
+
             visibleCount === 0 ? "block" : "none";
+
+
+        updateSelectedDateTitle();
 
     }
 
 
     // Построение календаря
+
     function renderCalendar() {
 
         const year = currentMonth.getFullYear();
+
         const month = currentMonth.getMonth();
 
-        // Заголовок календаря
+
+        // Заголовок месяца
+
         calendarMonth.textContent =
+
             `${monthNames[month]} ${year}`;
 
-        // Первый день месяца
+
+        // Начало и конец месяца
+
         const firstDay = new Date(year, month, 1);
 
-        // Последний день месяца
         const lastDay = new Date(year, month + 1, 0);
 
-        // День недели первого числа
+
         // Понедельник = 0, воскресенье = 6
+
         let startDay = firstDay.getDay() - 1;
 
         if (startDay < 0) {
+
             startDay = 6;
+
         }
 
+
         // Очищаем календарь
+
         calendarDays.innerHTML = "";
 
 
         // Пустые ячейки перед первым числом
+
         for (let i = 0; i < startDay; i++) {
 
             const emptyCell = document.createElement("div");
@@ -136,50 +236,69 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Создаём кнопки дней месяца
-        for (let day = 1; day <= lastDay.getDate(); day++) {
+        // Создаём кнопки дней
+
+        for (
+            let day = 1;
+            day <= lastDay.getDate();
+            day++
+        ) {
 
             const date = new Date(year, month, day);
+
             const dateString = formatDate(date);
+
 
             const button = document.createElement("button");
 
             button.type = "button";
+
             button.textContent = day;
 
             button.classList.add("calendar__day");
 
 
             // Выбранная дата
+
             if (dateString === selectedDate) {
 
-                button.classList.add("calendar__day--selected");
+                button.classList.add(
+                    "calendar__day--selected"
+                );
 
             }
 
 
             // Сегодняшняя дата
-            if (dateString === formatDate(today)) {
 
-                button.classList.add("calendar__day--today");
+            if (dateString === todayString) {
 
-            }
-
-
-            // Отметка, если в этот день есть занятия
-            if (lessonDates.includes(dateString)) {
-
-                button.classList.add("calendar__day--has-lessons");
+                button.classList.add(
+                    "calendar__day--today"
+                );
 
             }
 
 
-            // Выбор дня
+            // Есть занятия
+
+            if (lessonDates.has(dateString)) {
+
+                button.classList.add(
+                    "calendar__day--has-lessons"
+                );
+
+            }
+
+
+            // Выбор даты
+
             button.addEventListener("click", function () {
 
                 selectedDate = dateString;
 
                 renderCalendar();
+
                 updateSchedule();
 
             });
@@ -189,13 +308,57 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+
+        // Управление кнопками переключения месяцев
+
+        const currentMonthDate = new Date(
+
+            year,
+
+            month,
+
+            1
+
+        );
+
+
+        prevButton.disabled =
+
+            currentMonthDate <= MIN_MONTH;
+
+
+        nextButton.disabled =
+
+            currentMonthDate >= MAX_MONTH;
+
+
+        prevButton.style.opacity =
+
+            prevButton.disabled ? "0.35" : "1";
+
+
+        nextButton.style.opacity =
+
+            nextButton.disabled ? "0.35" : "1";
+
     }
 
 
     // Предыдущий месяц
+
     prevButton.addEventListener("click", function () {
 
-        currentMonth.setMonth(currentMonth.getMonth() - 1);
+        if (prevButton.disabled) {
+
+            return;
+
+        }
+
+        currentMonth.setMonth(
+
+            currentMonth.getMonth() - 1
+
+        );
 
         renderCalendar();
 
@@ -203,9 +366,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // Следующий месяц
+
     nextButton.addEventListener("click", function () {
 
-        currentMonth.setMonth(currentMonth.getMonth() + 1);
+        if (nextButton.disabled) {
+
+            return;
+
+        }
+
+        currentMonth.setMonth(
+
+            currentMonth.getMonth() + 1
+
+        );
 
         renderCalendar();
 
@@ -213,7 +387,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // Первоначальная загрузка
+
     renderCalendar();
+
     updateSchedule();
 
 });
