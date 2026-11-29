@@ -1,7 +1,9 @@
 
 from app.database.database import SessionLocal
 from app.models.lesson import LessonType, Studio, WeeklySchedule
-
+from app.models.user import User
+from app.services.auth_service import hash_password, verify_password
+from passlib.exc import UnknownHashError
 
 LESSON_TYPES = [
     {
@@ -111,50 +113,31 @@ LESSON_TYPES = [
 ]
 
 
-# ID направлений будут получены из базы по slug.
-# Формат:
-# день недели, время начала, время окончания, slug занятия
-
 WEEKLY_SCHEDULE = [
-
-    # ПОНЕДЕЛЬНИК
-
     (0, "18:00", "19:30", "frame-up-strip"),
     (0, "19:30", "21:00", "high-heels"),
     (0, "21:00", "22:30", "stretching"),
-
-    # ВТОРНИК
 
     (1, "18:00", "19:30", "hip-hop"),
     (1, "19:30", "21:00", "jazz-funk"),
     (1, "21:00", "22:30", "vogue"),
 
-    # СРЕДА
-
     (2, "18:00", "19:30", "contemporary"),
     (2, "19:30", "21:00", "dancehall"),
     (2, "21:00", "22:30", "stretching"),
-
-    # ЧЕТВЕРГ
 
     (3, "18:00", "19:30", "house"),
     (3, "19:30", "21:00", "high-heels"),
     (3, "21:00", "22:30", "frame-up-strip"),
 
-    # ПЯТНИЦА
-
     (4, "18:00", "19:30", "dancehall"),
     (4, "19:30", "21:00", "hip-hop"),
     (4, "21:00", "22:30", "vogue"),
-
-    # СУББОТА
 
     (5, "10:00", "11:30", "stretching"),
     (5, "11:30", "13:00", "contemporary"),
     (5, "13:00", "14:30", "jazz-funk"),
     (5, "14:30", "16:00", "house"),
-
-    # ВОСКРЕСЕНЬЕ
 
     (6, "10:00", "11:30", "high-heels"),
     (6, "11:30", "13:00", "frame-up-strip"),
@@ -163,67 +146,129 @@ WEEKLY_SCHEDULE = [
 ]
 
 
-def seed_database():
+CLIENT_NAMES = [
+    "Анна Иванова",
+    "Мария Петрова",
+    "Екатерина Смирнова",
+    "Александра Соколова",
+    "Дарья Кузнецова",
+    "Полина Попова",
+    "Анастасия Васильева",
+    "Виктория Павлова",
+    "Елизавета Семёнова",
+    "Ксения Голубева",
+    "София Виноградова",
+    "Алина Богданова",
+    "Юлия Воробьёва",
+    "Ольга Фёдорова",
+    "Ирина Михайлова",
+    "Наталья Белова",
+    "Татьяна Морозова",
+    "Валерия Волкова",
+    "Елена Алексеева",
+    "Кристина Лебедева"
+]
 
+
+
+def create_test_users(db):
+    users = [
+        {
+            "username": "admin",
+            "password": "admin123",
+            "role": "admin",
+            "full_name": "Администратор студии"
+        }
+    ]
+
+    for index, full_name in enumerate(CLIENT_NAMES, start=1):
+        users.append({
+            "username": f"client{index:02d}",
+            "password": "123456",
+            "role": "client",
+            "full_name": full_name
+        })
+
+    for user_data in users:
+        existing_user = db.query(User).filter(
+            User.username == user_data["username"]
+        ).first()
+
+        if existing_user is None:
+            user = User(
+                username=user_data["username"],
+                password_hash=hash_password(user_data["password"]),
+                role=user_data["role"],
+                full_name=user_data["full_name"],
+                is_active=True
+            )
+            db.add(user)
+
+        else:
+            # Исправляем пароль, если он хранится в старом формате
+            try:
+                verify_password(
+                    user_data["password"],
+                    existing_user.password_hash
+                )
+
+            except (UnknownHashError, ValueError):
+                existing_user.password_hash = hash_password(
+                    user_data["password"]
+                )
+
+            # Заполняем имя, если оно отсутствует
+            if not existing_user.full_name:
+                existing_user.full_name = user_data["full_name"]
+
+    db.commit()
+
+
+def seed_database():
     db = SessionLocal()
 
     try:
-
         # 1. Создаём каталог занятий
-
         existing_lessons = {
             lesson.slug: lesson
             for lesson in db.query(LessonType).all()
         }
 
         for lesson_data in LESSON_TYPES:
-
             if lesson_data["slug"] not in existing_lessons:
-
                 lesson = LessonType(
                     **lesson_data,
                     duration_minutes=90
                 )
-
                 db.add(lesson)
 
         db.commit()
 
-
         # 2. Создаём единственную студию
-
         studio = db.query(Studio).filter(
             Studio.name == "Студия на Октябрьской"
         ).first()
 
         if studio is None:
-
             studio = Studio(
                 name="Студия на Октябрьской",
                 address="Октябрьская"
             )
-
             db.add(studio)
             db.commit()
             db.refresh(studio)
 
-
         # 3. Получаем все направления из базы
-
         lessons_by_slug = {
             lesson.slug: lesson
             for lesson in db.query(LessonType).all()
         }
 
-
         # 4. Заполняем повторяющееся расписание
-
         existing_slots = db.query(WeeklySchedule).count()
 
         if existing_slots == 0:
-
             for day, start, end, slug in WEEKLY_SCHEDULE:
-
                 lesson = lessons_by_slug[slug]
 
                 schedule_entry = WeeklySchedule(
@@ -233,18 +278,18 @@ def seed_database():
                     lesson_type_id=lesson.id,
                     studio_id=studio.id
                 )
-
                 db.add(schedule_entry)
 
             db.commit()
 
+        # 5. Создаём администратора и тестовых клиентов
+        create_test_users(db)
+
         print("База данных успешно заполнена.")
 
     except Exception:
-
         db.rollback()
         raise
 
     finally:
-
         db.close()

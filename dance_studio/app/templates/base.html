@@ -32,9 +32,33 @@
                     Расписание
                 </a>
 
-                <a href="/profile" class="navigation__link">
-                    Личный кабинет
-                </a>
+                {% if user is defined and user %}
+
+                    {% if user.role == "admin" %}
+
+                        <a href="/admin" class="navigation__link">
+                            Панель администратора
+                        </a>
+
+                    {% else %}
+
+                        <a href="/profile" class="navigation__link">
+                            Личный кабинет
+                        </a>
+
+                    {% endif %}
+
+                    <a href="/logout" class="navigation__link">
+                        Выйти
+                    </a>
+
+                {% else %}
+
+                    <a href="/login" class="navigation__link">
+                        Войти
+                    </a>
+
+                {% endif %}
 
             </nav>
 

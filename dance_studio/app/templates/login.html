@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="schedule">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-heading__label">ЛИЧНЫЙ КАБИНЕТ</p>
+            <h2>Вход в аккаунт</h2>
+        </div>
+    </div>
+
+    <div class="lesson-card">
+
+        <h3 class="lesson-card__title">
+            Добро пожаловать!
+        </h3>
+
+        <p class="lesson-card__teacher">
+            Войдите, используя логин и пароль,
+            выданные администратором студии.
+        </p>
+
+        {% if error %}
+
+            <p style="color: #c0392b;">
+                Неверный логин или пароль.
+                Проверьте введённые данные.
+            </p>
+
+        {% endif %}
+
+        <form action="/login" method="post">
+
+            <div style="margin-bottom: 20px;">
+
+                <label for="username">
+                    Логин
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                    autocomplete="username"
+                    style="display: block; width: 100%; padding: 12px; margin-top: 8px;"
+                >
+
+            </div>
+
+            <div style="margin-bottom: 20px;">
+
+                <label for="password">
+                    Пароль
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    style="display: block; width: 100%; padding: 12px; margin-top: 8px;"
+                >
+
+            </div>
+
+            <button type="submit" class="button">
+                Войти
+            </button>
+
+        </form>
+
+        <p class="lesson-card__teacher" style="margin-top: 20px;">
+            Нет аккаунта? Обратитесь к администратору студии.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -14,12 +14,54 @@
 
     <div class="lesson-card">
 
-        <h3 class="lesson-card__title">Добро пожаловать!</h3>
+        <h3 class="lesson-card__title">
+            Добро пожаловать, {{ user.full_name }}!
+        </h3>
 
         <p class="lesson-card__teacher">
-            Здесь будет отображаться информация
-            о вашем профиле и занятиях.
+            Рады видеть вас в нашей танцевальной студии.
         </p>
+
+        <div class="lesson-card__description">
+
+            <p>
+                <strong>Имя:</strong>
+                {{ user.full_name }}
+            </p>
+
+            <p>
+                <strong>Логин:</strong>
+                {{ user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ user.email or "Не указан" }}
+            </p>
+
+            <p>
+                <strong>Телефон:</strong>
+                {{ user.phone or "Не указан" }}
+            </p>
+
+            <p>
+                <strong>Статус аккаунта:</strong>
+                Активен
+            </p>
+
+        </div>
+
+        <div class="section-heading">
+
+            <a href="/" class="button">
+                Перейти к расписанию
+            </a>
+
+            <a href="/logout" class="button">
+                Выйти из аккаунта
+            </a>
+
+        </div>
 
     </div>
 
