@@ -12,6 +12,7 @@
         </div>
     </div>
 
+    <!-- Информация о пользователе -->
     <div class="lesson-card">
 
         <h3 class="lesson-card__title">
@@ -62,6 +63,92 @@
             </a>
 
         </div>
+
+    </div>
+
+    <!-- Ближайшие занятия -->
+    <div style="margin-top: 60px;">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-heading__label">
+                    МОИ ЗАНЯТИЯ
+                </p>
+                <h2>Мои ближайшие занятия</h2>
+            </div>
+        </div>
+
+        {% if upcoming_bookings %}
+
+            {% for booking in upcoming_bookings %}
+
+                <div class="lesson-card" style="margin-bottom: 20px;">
+
+                    <h3 class="lesson-card__title">
+                        {{ booking.weekly_schedule.lesson_type.name }}
+                    </h3>
+
+                    <div class="lesson-card__description">
+
+                        <p>
+                            <strong>Дата:</strong>
+                            {{ booking.lesson_date.strftime("%d.%m.%Y") }}
+                        </p>
+
+                        <p>
+                            <strong>Время:</strong>
+                            {{ booking.weekly_schedule.start_time }}
+                            –
+                            {{ booking.weekly_schedule.end_time }}
+                        </p>
+
+                        <p>
+                            <strong>Преподаватель:</strong>
+                            {{ booking.weekly_schedule.lesson_type.teacher }}
+                        </p>
+
+                        <p>
+                            <strong>Студия:</strong>
+                            {{ booking.weekly_schedule.studio.name }}
+                        </p>
+
+                        <p>
+                            <strong>Адрес:</strong>
+                            {{ booking.weekly_schedule.studio.address }}
+                        </p>
+
+                    </div>
+
+                    <form
+                        action="/bookings/cancel/{{ booking.id }}"
+                        method="post"
+                        style="margin-top: 20px;">
+
+                        <button
+                            type="submit"
+                            class="hero__button">
+                            Отменить запись
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="lesson-card">
+                <p class="lesson-card__teacher">
+                    У вас пока нет ближайших записанных занятий.
+                </p>
+
+                <a href="/#schedule" class="button">
+                    Посмотреть расписание
+                </a>
+            </div>
+
+        {% endif %}
 
     </div>
 

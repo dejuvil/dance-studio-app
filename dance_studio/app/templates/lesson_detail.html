@@ -5,10 +5,9 @@
 
 <section class="schedule">
 
-    <a href="/" class="navigation__link">
+    <a href="/#schedule" class="navigation__link">
         ← Назад к расписанию
     </a>
-
 
     <div style="margin-top: 40px; max-width: 700px;">
 
@@ -16,59 +15,114 @@
             ИНФОРМАЦИЯ О ЗАНЯТИИ
         </p>
 
-
-        <h1 style="
-            font-size: 42px;
-            margin-bottom: 25px;
-        ">
+        <h1 style="font-size: 42px; margin-bottom: 25px;">
             {{ lesson.name }}
         </h1>
 
+        <p style="margin-bottom: 15px;">
+            <strong>Дата:</strong>
+            {{ lesson_date.strftime("%d.%m.%Y") }}
+        </p>
+
+        <p style="margin-bottom: 15px;">
+            <strong>Время:</strong>
+            {{ slot.start_time }} – {{ slot.end_time }}
+        </p>
 
         <p style="margin-bottom: 15px;">
             <strong>Преподаватель:</strong>
             {{ lesson.teacher }}
         </p>
 
-
         <p style="margin-bottom: 15px;">
             <strong>Уровень:</strong>
             {{ lesson.level }}
         </p>
-
 
         <p style="margin-bottom: 15px;">
             <strong>Продолжительность:</strong>
             {{ lesson.duration_minutes }} минут
         </p>
 
-
         <p style="margin-bottom: 15px;">
             <strong>Студия:</strong>
-            Студия на Октябрьской
+            {{ slot.studio.name }}
         </p>
 
+        <p style="margin-bottom: 15px;">
+            <strong>Адрес:</strong>
+            {{ slot.studio.address }}
+        </p>
 
         <h3 style="margin-top: 35px; margin-bottom: 15px;">
             Описание занятия
         </h3>
 
-
-        <p style="
-            color: #666;
-            line-height: 1.8;
-        ">
+        <p style="color: #666; line-height: 1.8;">
             {{ lesson.description }}
         </p>
 
+        <div style="margin-top: 35px;">
 
-        <a
-            href="/#schedule"
-            class="hero__button"
-            style="margin-top: 30px;"
-        >
-            Смотреть расписание
-        </a>
+            {% if user and user.role == "client" %}
+
+                {% if is_booked %}
+
+                    <p style="margin-bottom: 20px; color: #27834b;">
+                        Вы записаны на это занятие.
+                    </p>
+
+                    <form
+                        action="/bookings/cancel/{{ booking.id }}"
+                        method="post">
+
+                        <button
+                            type="submit"
+                            class="hero__button">
+                            Отменить запись
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <form
+                        action="/bookings/create"
+                        method="post">
+
+                        <input
+                            type="hidden"
+                            name="slot_id"
+                            value="{{ slot.id }}">
+
+                        <input
+                            type="hidden"
+                            name="lesson_date"
+                            value="{{ lesson_date.isoformat() }}">
+
+                        <button
+                            type="submit"
+                            class="hero__button">
+                            Записаться на занятие
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% elif user is none %}
+
+                <p style="margin-bottom: 20px;">
+                    Чтобы записаться на занятие, войдите в личный кабинет.
+                </p>
+
+                <a href="/login" class="hero__button">
+                    Войти в аккаунт
+                </a>
+
+            {% endif %}
+
+        </div>
 
     </div>
 

@@ -152,7 +152,7 @@
                 {% for lesson in lessons %}
 
                 <a
-                    href="/lessons/{{ lesson.id }}"
+                    href="/lessons/{{ lesson.id }}?lesson_date={{ lesson.date }}&slot_id={{ lesson.slot_id }}"
                     class="lesson-card"
                     data-date="{{ lesson.date }}">
 

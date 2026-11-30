@@ -1,5 +1,5 @@
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import RedirectResponse
@@ -9,7 +9,7 @@ from sqlalchemy.orm import joinedload
 from app.database.database import SessionLocal
 from app.models.lesson import LessonType, WeeklySchedule
 from app.models.user import User
-
+from app.models.booking import Booking
 
 router = APIRouter()
 
@@ -77,6 +77,7 @@ def get_calendar_lessons(db):
 
             calendar_lessons.append({
                 "id": lesson.id,
+                "slot_id": entry.id,
                 "name": lesson.name,
                 "teacher": lesson.teacher,
                 "level": lesson.level,
@@ -154,15 +155,19 @@ async def login_page(request: Request):
         db.close()
 
 
-# Страница подробной информации о направлении
+
+# Страница подробной информации о конкретном занятии
 @router.get("/lessons/{lesson_id}")
 async def lesson_detail(
     request: Request,
-    lesson_id: int
+    lesson_id: int,
+    slot_id: int,
+    lesson_date: date
 ):
     db = SessionLocal()
 
     try:
+        # Получаем направление
         lesson = db.query(LessonType).filter(
             LessonType.id == lesson_id
         ).first()
@@ -170,17 +175,56 @@ async def lesson_detail(
         if lesson is None:
             raise HTTPException(
                 status_code=404,
+                detail="Направление не найдено"
+            )
+
+        # Получаем конкретный слот расписания
+        slot = db.query(WeeklySchedule).options(
+            joinedload(WeeklySchedule.lesson_type),
+            joinedload(WeeklySchedule.studio)
+        ).filter(
+            WeeklySchedule.id == slot_id,
+            WeeklySchedule.lesson_type_id == lesson_id
+        ).first()
+
+        if slot is None:
+            raise HTTPException(
+                status_code=404,
                 detail="Занятие не найдено"
             )
 
+        # Проверяем соответствие даты дню недели
+        if lesson_date.weekday() != slot.day_of_week:
+            raise HTTPException(
+                status_code=404,
+                detail="Занятие не найдено на выбранную дату"
+            )
+
         user = get_current_user(request, db)
+
+        # Проверяем, записан ли клиент на это занятие
+        existing_booking = None
+
+        if user and user.role == "client":
+            existing_booking = db.query(Booking).filter(
+                Booking.user_id == user.id,
+                Booking.weekly_schedule_id == slot.id,
+                Booking.lesson_date == lesson_date,
+                Booking.status == "active"
+            ).first()
+
+        is_booked = existing_booking is not None
 
         return templates.TemplateResponse(
             request=request,
             name="lesson_detail.html",
             context={
                 "lesson": lesson,
-                "user": user
+                "slot": slot,
+                "lesson_date": lesson_date,
+                "user": user,
+                "is_booked": is_booked,
+                "booking": existing_booking
             }
         )
 
@@ -208,11 +252,54 @@ async def profile(request: Request):
                 status_code=303
             )
 
+        # Получаем активные записи клиента
+        bookings = (
+            db.query(Booking)
+            .options(
+                joinedload(Booking.weekly_schedule).joinedload(
+                    WeeklySchedule.lesson_type
+                ),
+                joinedload(Booking.weekly_schedule).joinedload(
+                    WeeklySchedule.studio
+                )
+            )
+            .filter(
+                Booking.user_id == user.id,
+                Booking.status == "active",
+                Booking.lesson_date >= date.today()
+            )
+            .order_by(
+                Booking.lesson_date,
+                Booking.id
+            )
+            .all()
+        )
+
+        # Оставляем только занятия, которые ещё не начались
+        upcoming_bookings = []
+
+        now = datetime.now()
+
+        for booking in bookings:
+            lesson_start = datetime.strptime(
+                booking.weekly_schedule.start_time,
+                "%H:%M"
+            ).time()
+
+            lesson_datetime = datetime.combine(
+                booking.lesson_date,
+                lesson_start
+            )
+
+            if lesson_datetime > now:
+                upcoming_bookings.append(booking)
+
         return templates.TemplateResponse(
             request=request,
             name="profile.html",
             context={
-                "user": user
+                "user": user,
+                "upcoming_bookings": upcoming_bookings
             }
         )
 

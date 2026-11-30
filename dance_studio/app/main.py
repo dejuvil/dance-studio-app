@@ -5,10 +5,11 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.database.database import Base, engine
-from app.models import LessonType, Studio, WeeklySchedule, User
+from app.models import LessonType, Studio, WeeklySchedule, User, Booking
 from app.services.seed import seed_database
 from app.routers.pages import router as pages_router
 from app.routers.auth import router as auth_router
+from app.routers.bookings import router as bookings_router
 
 
 app = FastAPI(
@@ -75,3 +76,4 @@ app.mount(
 
 app.include_router(pages_router)
 app.include_router(auth_router)
+app.include_router(bookings_router)

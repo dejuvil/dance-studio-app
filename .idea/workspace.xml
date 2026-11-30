@@ -4,19 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="БД с расписанием. Цикличное расписание, заполненное на 3 месяца">
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/templates/login.html" afterDir="false" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя (вход и выход). Лк администратора неактивен">
+      <change afterPath="$PROJECT_DIR$/dance_studio/app/models/booking.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dance_studio/app/routers/bookings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/user.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/auth.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/services/auth_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/services/auth_service.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/services/seed.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/services/seed.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,8 +23,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Python Script" />
         <option value="HTML File" />
+        <option value="Python Script" />
       </list>
     </option>
   </component>
@@ -49,15 +46,15 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "last_opened_file_path": "C:/Users/ASUS/dance-app",
-    "settings.editor.selected.configurable": "terminal"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ASUS/dance-app&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;terminal&quot;
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -144,7 +141,21 @@
       <option name="project" value="LOCAL" />
       <updated>1795509083522</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Личный кабинет пользователя (вход и выход). Лк администратора неактивен">
+      <created>1795985622272</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795985622272</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Личный кабинет пользователя (вход и выход). Лк администратора неактивен">
+      <created>1795985629785</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1795985629785</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -168,6 +179,7 @@
     <MESSAGE value="Кликабельное расписание плюс календарь" />
     <MESSAGE value="Личный кабинет страница. Кликабельное расписание" />
     <MESSAGE value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
-    <option name="LAST_COMMIT_MESSAGE" value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
+    <MESSAGE value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
+    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
   </component>
 </project>
