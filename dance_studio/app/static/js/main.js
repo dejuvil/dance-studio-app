@@ -344,52 +344,189 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Предыдущий месяц
 
+// Управление календарём только на страницах, где он есть
+
+if (
+    prevButton &&
+    nextButton &&
+    calendarDays &&
+    calendarMonth &&
+    selectedDateTitle &&
+    emptyMessage
+) {
+
+    // Предыдущий месяц
     prevButton.addEventListener("click", function () {
 
         if (prevButton.disabled) {
-
             return;
-
         }
 
         currentMonth.setMonth(
-
             currentMonth.getMonth() - 1
-
         );
 
         renderCalendar();
 
     });
 
-
     // Следующий месяц
-
     nextButton.addEventListener("click", function () {
 
         if (nextButton.disabled) {
-
             return;
-
         }
 
         currentMonth.setMonth(
-
             currentMonth.getMonth() + 1
-
         );
 
         renderCalendar();
 
     });
 
-
     // Первоначальная загрузка
-
     renderCalendar();
-
     updateSchedule();
 
+}
 });
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cancelForms = document.querySelectorAll(
+        ".booking-card__action"
+    );
+
+    if (!cancelForms.length) {
+        return;
+    }
+
+    let pendingForm = null;
+
+    // Создаём окно подтверждения
+    const dialog = document.createElement("dialog");
+
+    dialog.className = "cancel-dialog";
+
+    dialog.innerHTML = `
+        <div class="cancel-dialog__content">
+
+            <button
+                type="button"
+                class="cancel-dialog__close"
+                aria-label="Закрыть"
+            >
+                &times;
+            </button>
+
+            <div class="cancel-dialog__icon">?</div>
+
+            <h2>Отменить запись?</h2>
+
+            <p>
+                Вы действительно хотите отменить запись
+                на это занятие?
+            </p>
+
+            <div class="cancel-dialog__actions">
+
+                <button
+                    type="button"
+                    class="cancel-dialog__back"
+                >
+                    Вернуться
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-dialog__confirm"
+                >
+                    Да, отменить
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    const closeButton = dialog.querySelector(
+        ".cancel-dialog__close"
+    );
+
+    const backButton = dialog.querySelector(
+        ".cancel-dialog__back"
+    );
+
+    const confirmButton = dialog.querySelector(
+        ".cancel-dialog__confirm"
+    );
+    console.log("Кнопки модального окна:", {
+    closeButton: closeButton,
+    backButton: backButton,
+    confirmButton: confirmButton
+});
+
+    // Перехватываем нажатие на отмену записи
+    cancelForms.forEach(function (form) {
+
+        form.addEventListener("submit", function (event) {
+
+            if (form.dataset.confirmed === "true") {
+                return;
+            }
+
+            event.preventDefault();
+
+            pendingForm = form;
+
+            dialog.showModal();
+
+        });
+
+    });
+
+    // Закрытие окна
+    function closeDialog() {
+        dialog.close();
+        pendingForm = null;
+    }
+
+    closeButton.addEventListener("click", closeDialog);
+
+    backButton.addEventListener("click", closeDialog);
+
+    // Подтверждение отмены
+    confirmButton.addEventListener("click", function () {
+
+        if (!pendingForm) {
+            return;
+        }
+
+        const form = pendingForm;
+
+        form.dataset.confirmed = "true";
+
+        dialog.close();
+
+        form.submit();
+
+    });
+
+    // Закрытие при нажатии на затемнённый фон
+    dialog.addEventListener("click", function (event) {
+
+        if (event.target === dialog) {
+            closeDialog();
+        }
+
+    });
+
+});
+
+

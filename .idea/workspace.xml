@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен">
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -155,7 +156,14 @@
       <option name="project" value="LOCAL" />
       <updated>1796069167984</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен">
+      <created>1796069635698</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796069635698</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -181,6 +189,7 @@
     <MESSAGE value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
     <MESSAGE value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
     <MESSAGE value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
-    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
+    <MESSAGE value="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен" />
+    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен" />
   </component>
 </project>

@@ -1348,3 +1348,119 @@ a {
     }
 
 }
+
+
+/* =========================================
+   ОКНО ПОДТВЕРЖДЕНИЯ ОТМЕНЫ ЗАПИСИ
+========================================= */
+
+.cancel-dialog {
+    width: calc(100% - 40px);
+    max-width: 430px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #222;
+    margin: auto;
+    overflow: visible;
+}
+
+.cancel-dialog::backdrop {
+    background: rgba(30, 20, 45, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.cancel-dialog__content {
+    position: relative;
+    padding: 40px 35px 30px;
+    text-align: center;
+}
+
+.cancel-dialog__close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f7f5fa;
+    color: #888;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.cancel-dialog__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #9461e8;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.cancel-dialog h2 {
+    margin-bottom: 12px;
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.cancel-dialog p {
+    margin-bottom: 28px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cancel-dialog__actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cancel-dialog__actions button {
+    flex: 1;
+    min-height: 46px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.cancel-dialog__back {
+    background: #f7f5fa;
+    color: #666;
+}
+
+.cancel-dialog__back:hover {
+    background: #eee7fa;
+}
+
+.cancel-dialog__confirm {
+    background: #9461e8;
+    color: #ffffff;
+}
+
+.cancel-dialog__confirm:hover {
+    background: #8050d1;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .cancel-dialog__content {
+        padding: 38px 22px 24px;
+    }
+
+    .cancel-dialog__actions {
+        flex-direction: column;
+    }
+}
