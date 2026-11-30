@@ -3,152 +3,176 @@
 
 {% block content %}
 
-<section class="schedule">
+<section class="profile-page">
 
-    <div class="section-heading">
+    <!-- Приветствие -->
+    <div class="profile-hero">
         <div>
-            <p class="section-heading__label">МОЙ АККАУНТ</p>
-            <h2>Личный кабинет</h2>
+            <p class="profile-eyebrow">PERSONAL SPACE</p>
+            <h1>Добро пожаловать,<br>{{ user.full_name }}!</h1>
+            <p class="profile-hero__description">
+                Ваше пространство для танцев, движения и вдохновения.
+            </p>
         </div>
+
+        <div class="profile-hero__decoration">✳</div>
     </div>
 
-    <!-- Информация о пользователе -->
-    <div class="lesson-card">
+    <!-- Основная часть -->
+    <div class="profile-layout">
 
-        <h3 class="lesson-card__title">
-            Добро пожаловать, {{ user.full_name }}!
-        </h3>
+        <!-- Профиль -->
+        <div class="profile-card">
 
-        <p class="lesson-card__teacher">
-            Рады видеть вас в нашей танцевальной студии.
-        </p>
-
-        <div class="lesson-card__description">
-
-            <p>
-                <strong>Имя:</strong>
-                {{ user.full_name }}
-            </p>
-
-            <p>
-                <strong>Логин:</strong>
-                {{ user.username }}
-            </p>
-
-            <p>
-                <strong>Email:</strong>
-                {{ user.email or "Не указан" }}
-            </p>
-
-            <p>
-                <strong>Телефон:</strong>
-                {{ user.phone or "Не указан" }}
-            </p>
-
-            <p>
-                <strong>Статус аккаунта:</strong>
-                Активен
-            </p>
-
-        </div>
-
-        <div class="section-heading">
-
-            <a href="/" class="button">
-                Перейти к расписанию
-            </a>
-
-            <a href="/logout" class="button">
-                Выйти из аккаунта
-            </a>
-
-        </div>
-
-    </div>
-
-    <!-- Ближайшие занятия -->
-    <div style="margin-top: 60px;">
-
-        <div class="section-heading">
-            <div>
-                <p class="section-heading__label">
-                    МОИ ЗАНЯТИЯ
-                </p>
-                <h2>Мои ближайшие занятия</h2>
-            </div>
-        </div>
-
-        {% if upcoming_bookings %}
-
-            {% for booking in upcoming_bookings %}
-
-                <div class="lesson-card" style="margin-bottom: 20px;">
-
-                    <h3 class="lesson-card__title">
-                        {{ booking.weekly_schedule.lesson_type.name }}
-                    </h3>
-
-                    <div class="lesson-card__description">
-
-                        <p>
-                            <strong>Дата:</strong>
-                            {{ booking.lesson_date.strftime("%d.%m.%Y") }}
-                        </p>
-
-                        <p>
-                            <strong>Время:</strong>
-                            {{ booking.weekly_schedule.start_time }}
-                            –
-                            {{ booking.weekly_schedule.end_time }}
-                        </p>
-
-                        <p>
-                            <strong>Преподаватель:</strong>
-                            {{ booking.weekly_schedule.lesson_type.teacher }}
-                        </p>
-
-                        <p>
-                            <strong>Студия:</strong>
-                            {{ booking.weekly_schedule.studio.name }}
-                        </p>
-
-                        <p>
-                            <strong>Адрес:</strong>
-                            {{ booking.weekly_schedule.studio.address }}
-                        </p>
-
-                    </div>
-
-                    <form
-                        action="/bookings/cancel/{{ booking.id }}"
-                        method="post"
-                        style="margin-top: 20px;">
-
-                        <button
-                            type="submit"
-                            class="hero__button">
-                            Отменить запись
-                        </button>
-
-                    </form>
-
+            <div class="profile-card__heading">
+                <div>
+                    <p class="profile-eyebrow">МОЙ АККАУНТ</p>
+                    <h2>Личные данные</h2>
                 </div>
 
-            {% endfor %}
+                <div class="profile-avatar">
+                    {{ user.full_name[0] }}
+                </div>
+            </div>
 
-        {% else %}
+            <div class="profile-info">
 
-            <div class="lesson-card">
-                <p class="lesson-card__teacher">
-                    У вас пока нет ближайших записанных занятий.
-                </p>
+                <div class="profile-info__item">
+                    <span>Имя</span>
+                    <strong>{{ user.full_name }}</strong>
+                </div>
 
-                <a href="/#schedule" class="button">
-                    Посмотреть расписание
+                <div class="profile-info__item">
+                    <span>Логин</span>
+                    <strong>{{ user.username }}</strong>
+                </div>
+
+                <div class="profile-info__item">
+                    <span>Email</span>
+                    <strong>{{ user.email or "Не указан" }}</strong>
+                </div>
+
+                <div class="profile-info__item">
+                    <span>Телефон</span>
+                    <strong>{{ user.phone or "Не указан" }}</strong>
+                </div>
+
+                <div class="profile-info__item">
+                    <span>Статус аккаунта</span>
+                    <strong class="profile-status">
+                        <span></span>
+                        Активен
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="profile-card__actions">
+                <a href="/" class="profile-button profile-button--primary">
+                    Перейти к расписанию
+                    <span>↗</span>
+                </a>
+
+                <a href="/logout" class="profile-button profile-button--secondary">
+                    Выйти из аккаунта
                 </a>
             </div>
 
-        {% endif %}
+        </div>
+
+        <!-- Ближайшие занятия -->
+        <div class="profile-bookings">
+
+            <div class="profile-section-heading">
+                <div>
+                    <p class="profile-eyebrow">YOUR SCHEDULE</p>
+                    <h2>Мои занятия</h2>
+                </div>
+
+                <span class="profile-bookings__count">
+                    {{ upcoming_bookings|length }}
+                </span>
+            </div>
+
+            {% if upcoming_bookings %}
+
+                <div class="profile-bookings__list">
+
+                    {% for booking in upcoming_bookings %}
+
+                        <article class="booking-card">
+
+                            <div class="booking-card__date">
+                                <span>
+                                    {{ booking.lesson_date.strftime("%d") }}
+                                </span>
+                                <small>
+                                    {{ booking.lesson_date.strftime("%m.%Y") }}
+                                </small>
+                            </div>
+
+                            <div class="booking-card__content">
+
+                                <h3>
+                                    {{ booking.weekly_schedule.lesson_type.name }}
+                                </h3>
+
+                                <p>
+                                    {{ booking.weekly_schedule.start_time }}
+                                    –
+                                    {{ booking.weekly_schedule.end_time }}
+                                </p>
+
+                                <div class="booking-card__details">
+                                    <span>
+                                        {{ booking.weekly_schedule.lesson_type.teacher }}
+                                    </span>
+
+                                    <span>
+                                        {{ booking.weekly_schedule.studio.name }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <form
+                                action="/bookings/cancel/{{ booking.id }}"
+                                method="post"
+                                class="booking-card__action">
+
+                                <button type="submit">
+                                    Отменить запись
+                                </button>
+
+                            </form>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="profile-empty">
+                    <div class="profile-empty__icon">✳</div>
+
+                    <h3>Пока нет запланированных занятий</h3>
+
+                    <p>
+                        Самое время выбрать занятие и добавить немного
+                        танцев в своё расписание.
+                    </p>
+
+                    <a href="/#schedule" class="profile-button profile-button--primary">
+                        Выбрать занятие
+                        <span>↗</span>
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
 
     </div>
 

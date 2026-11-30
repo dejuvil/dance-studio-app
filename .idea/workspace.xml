@@ -4,15 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя (вход и выход). Лк администратора неактивен">
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/models/booking.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/routers/bookings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/pages.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/home.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/lesson_detail.html" afterDir="false" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен">
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/templates/profile.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -155,7 +148,14 @@
       <option name="project" value="LOCAL" />
       <updated>1795985629785</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен">
+      <created>1796069167984</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1796069167984</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -180,6 +180,7 @@
     <MESSAGE value="Личный кабинет страница. Кликабельное расписание" />
     <MESSAGE value="БД с расписанием. Цикличное расписание, заполненное на 3 месяца" />
     <MESSAGE value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
-    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
+    <MESSAGE value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
+    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
   </component>
 </project>

@@ -510,3 +510,841 @@ a {
     }
 
 }
+
+
+
+/* =========================================
+   ЛИЧНЫЙ КАБИНЕТ
+========================================= */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 30px 100px;
+}
+
+/* Приветственный блок */
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 270px;
+    padding: 55px 65px;
+    margin-bottom: 35px;
+
+    background: #eee7fa;
+    border-radius: 20px;
+}
+
+.profile-eyebrow {
+    color: #9461e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.profile-hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin-bottom: 18px;
+}
+
+.profile-hero__description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profile-hero__decoration {
+    position: absolute;
+    right: 65px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: rgba(148, 97, 232, 0.15);
+    font-size: 190px;
+    line-height: 1;
+}
+
+/* Основная сетка */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Карточка профиля */
+
+.profile-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+}
+
+.profile-card__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-card__heading h2,
+.profile-section-heading h2 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #8050d1;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.profile-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid #f0edf3;
+}
+
+.profile-info__item span {
+    color: #999;
+    font-size: 12px;
+}
+
+.profile-info__item strong {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #45b879;
+}
+
+/* Кнопки профиля */
+
+.profile-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 20px;
+
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+
+    transition: all 0.2s ease;
+}
+
+.profile-button--primary {
+    background: #9461e8;
+    color: #fff;
+}
+
+.profile-button--primary:hover {
+    background: #8050d1;
+    transform: translateY(-2px);
+}
+
+.profile-button--secondary {
+    background: #f7f5fa;
+    color: #666;
+}
+
+.profile-button--secondary:hover {
+    background: #eee7fa;
+    color: #8050d1;
+}
+
+/* Заголовок занятий */
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.profile-section-heading .profile-eyebrow {
+    margin-bottom: 10px;
+}
+
+.profile-bookings__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #8050d1;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Список занятий */
+
+.profile-bookings__list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 23px;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.booking-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+.booking-card__date {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 75px;
+
+    background: #f1eafd;
+    border-radius: 12px;
+    color: #8050d1;
+}
+
+.booking-card__date span {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.booking-card__date small {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.booking-card__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-card__content h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.booking-card__content > p {
+    color: #9461e8;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.booking-card__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 15px;
+
+    color: #888;
+    font-size: 12px;
+}
+
+.booking-card__action button {
+    padding: 10px 14px;
+
+    border: 1px solid #eee;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #888;
+
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+
+    transition: all 0.2s;
+}
+
+.booking-card__action button:hover {
+    border-color: #e7caca;
+    background: #fff5f5;
+    color: #bd5555;
+}
+
+/* Пустой список */
+
+.profile-empty {
+    padding: 55px 30px;
+    text-align: center;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+}
+
+.profile-empty__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #9461e8;
+    font-size: 25px;
+}
+
+.profile-empty h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.profile-empty p {
+    max-width: 340px;
+    margin: 0 auto 25px;
+
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Адаптация */
+
+@media (max-width: 900px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-hero__decoration {
+        right: 25px;
+        font-size: 140px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 35px 18px 65px;
+    }
+
+    .profile-hero {
+        min-height: 230px;
+        padding: 35px 25px;
+        border-radius: 15px;
+    }
+
+    .profile-hero__decoration {
+        right: 10px;
+        font-size: 100px;
+    }
+
+    .profile-hero h1 {
+        font-size: 32px;
+    }
+
+    .profile-card {
+        padding: 23px;
+    }
+
+    .booking-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .booking-card__content {
+        width: calc(100% - 85px);
+    }
+
+    .booking-card__action {
+        width: 100%;
+    }
+
+    .booking-card__action button {
+        width: 100%;
+        padding: 13px;
+    }
+
+}
+
+/* =========================================
+   ЛИЧНЫЙ КАБИНЕТ
+========================================= */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 30px 100px;
+}
+
+/* Приветственный блок */
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 270px;
+    padding: 55px 65px;
+    margin-bottom: 35px;
+
+    background: #eee7fa;
+    border-radius: 20px;
+}
+
+.profile-eyebrow {
+    color: #9461e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.profile-hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin-bottom: 18px;
+}
+
+.profile-hero__description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profile-hero__decoration {
+    position: absolute;
+    right: 65px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: rgba(148, 97, 232, 0.15);
+    font-size: 190px;
+    line-height: 1;
+}
+
+/* Основная сетка */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Карточка профиля */
+
+.profile-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+}
+
+.profile-card__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-card__heading h2,
+.profile-section-heading h2 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #8050d1;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.profile-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid #f0edf3;
+}
+
+.profile-info__item span {
+    color: #999;
+    font-size: 12px;
+}
+
+.profile-info__item strong {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #45b879;
+}
+
+/* Кнопки профиля */
+
+.profile-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 20px;
+
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+
+    transition: all 0.2s ease;
+}
+
+.profile-button--primary {
+    background: #9461e8;
+    color: #fff;
+}
+
+.profile-button--primary:hover {
+    background: #8050d1;
+    transform: translateY(-2px);
+}
+
+.profile-button--secondary {
+    background: #f7f5fa;
+    color: #666;
+}
+
+.profile-button--secondary:hover {
+    background: #eee7fa;
+    color: #8050d1;
+}
+
+/* Заголовок занятий */
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.profile-section-heading .profile-eyebrow {
+    margin-bottom: 10px;
+}
+
+.profile-bookings__count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #8050d1;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Список занятий */
+
+.profile-bookings__list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 23px;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.booking-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+.booking-card__date {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 75px;
+
+    background: #f1eafd;
+    border-radius: 12px;
+    color: #8050d1;
+}
+
+.booking-card__date span {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.booking-card__date small {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.booking-card__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-card__content h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.booking-card__content > p {
+    color: #9461e8;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.booking-card__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 15px;
+
+    color: #888;
+    font-size: 12px;
+}
+
+.booking-card__action button {
+    padding: 10px 14px;
+
+    border: 1px solid #eee;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #888;
+
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+
+    transition: all 0.2s;
+}
+
+.booking-card__action button:hover {
+    border-color: #e7caca;
+    background: #fff5f5;
+    color: #bd5555;
+}
+
+/* Пустой список */
+
+.profile-empty {
+    padding: 55px 30px;
+    text-align: center;
+
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 18px;
+}
+
+.profile-empty__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    background: #f1eafd;
+    color: #9461e8;
+    font-size: 25px;
+}
+
+.profile-empty h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.profile-empty p {
+    max-width: 340px;
+    margin: 0 auto 25px;
+
+    color: #888;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Адаптация */
+
+@media (max-width: 900px) {
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-hero__decoration {
+        right: 25px;
+        font-size: 140px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 35px 18px 65px;
+    }
+
+    .profile-hero {
+        min-height: 230px;
+        padding: 35px 25px;
+        border-radius: 15px;
+    }
+
+    .profile-hero__decoration {
+        right: 10px;
+        font-size: 100px;
+    }
+
+    .profile-hero h1 {
+        font-size: 32px;
+    }
+
+    .profile-card {
+        padding: 23px;
+    }
+
+    .booking-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .booking-card__content {
+        width: calc(100% - 85px);
+    }
+
+    .booking-card__action {
+        width: 100%;
+    }
+
+    .booking-card__action button {
+        width: 100%;
+        padding: 13px;
+    }
+
+}
