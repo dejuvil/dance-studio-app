@@ -9,6 +9,8 @@
     <title>Dance Studio</title>
 
     <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/legal.css') }}">
+
 </head>
 
 <body>
@@ -84,6 +86,41 @@
     <!-- Подключение JavaScript -->
 
     <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+<footer class="site-footer">
+    <div class="site-footer__inner">
+
+        <div class="site-footer__brand">
+            <p>Танцевальная студия</p>
+            <span>Танцуй. Развивайся. Будь собой.</span>
+        </div>
+
+        <div class="site-footer__documents">
+            <h3>Документы</h3>
+
+            <a href="/documents/privacy">
+                Политика обработки персональных данных
+            </a>
+
+            <a href="/documents/consent">
+                Согласие на обработку персональных данных
+            </a>
+
+            <a href="/documents/terms">
+                Пользовательское соглашение
+            </a>
+
+            <a href="/documents/offer">
+                Публичная оферта
+            </a>
+        </div>
+
+        <div class="site-footer__copyright">
+            © 2026 Танцевальная студия. Все права защищены.
+        </div>
+
+    </div>
+</footer>
 
 </body>
 

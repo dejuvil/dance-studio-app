@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="legal-page">
+    <a href="/" class="legal-back">← На главную</a>
+
+    <div class="legal-content">
+        <h1>{{ document.title }}</h1>
+
+        {% for heading, paragraphs in document.sections %}
+            <div class="legal-section">
+                <h2>{{ heading }}</h2>
+
+                {% for paragraph in paragraphs %}
+                    <p>{{ paragraph }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <p class="legal-updated">
+            Дата публикации: [указать дату]
+        </p>
+    </div>
+</section>
+{% endblock %}
