@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Лк администратора активен. Реализован просмотр записавшихся на занятие" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Лк администратора активен. Реализован просмотр списка клиентов">
+      <change afterPath="$PROJECT_DIR$/dance_studio/app/templates/admin/client_create.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/models/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/models/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/admin.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -180,7 +186,14 @@
       <option name="project" value="LOCAL" />
       <updated>1796129451995</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Лк администратора активен. Реализован просмотр списка клиентов">
+      <created>1796129720544</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1796129720544</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -210,6 +223,7 @@
     <MESSAGE value="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен" />
     <MESSAGE value="Лк администратора активен. Функционала у кнопок нет" />
     <MESSAGE value="Лк администратора активен. Реализован просмотр записавшихся на занятие" />
-    <option name="LAST_COMMIT_MESSAGE" value="Лк администратора активен. Реализован просмотр записавшихся на занятие" />
+    <MESSAGE value="Лк администратора активен. Реализован просмотр списка клиентов" />
+    <option name="LAST_COMMIT_MESSAGE" value="Лк администратора активен. Реализован просмотр списка клиентов" />
   </component>
 </project>

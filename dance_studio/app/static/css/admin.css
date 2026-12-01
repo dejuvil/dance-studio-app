@@ -165,3 +165,69 @@
         box-sizing: border-box;
     }
 }
+
+/* Форма создания клиента */
+
+.admin-create-form {
+    max-width: 600px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e8e4e0;
+    border-radius: 12px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.admin-form-group label {
+    font-size: 14px;
+    color: #555;
+}
+
+.admin-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.admin-form-group input:focus {
+    outline: none;
+    border-color: #888;
+}
+
+.admin-create-form button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.admin-create-form button:hover {
+    background: #444;
+}
+
+.admin-form-error {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background: #fff0f0;
+    border: 1px solid #e8bcbc;
+    border-radius: 7px;
+    color: #a33;
+}
+
+@media (max-width: 600px) {
+    .admin-create-form {
+        padding: 20px;
+    }
+}
+

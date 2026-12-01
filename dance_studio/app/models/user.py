@@ -26,7 +26,21 @@ class User(Base):
         index=True
     )
 
-    # Хеш пароля (сам пароль не храним)
+    # Имя (для совместимости со старой базой)
+    first_name = Column(
+        String(100),
+        nullable=False,
+        default=""
+    )
+
+    # Фамилия (для совместимости со старой базой)
+    last_name = Column(
+        String(100),
+        nullable=False,
+        default=""
+    )
+
+    # Хеш пароля
     password_hash = Column(
         String(255),
         nullable=False
@@ -39,7 +53,7 @@ class User(Base):
         default="client"
     )
 
-    # Имя и фамилия
+    # Полное имя пользователя
     full_name = Column(
         String(150),
         nullable=False,
@@ -49,7 +63,8 @@ class User(Base):
     # Электронная почта
     email = Column(
         String(150),
-        nullable=True
+        nullable=False,
+        default=""
     )
 
     # Номер телефона
