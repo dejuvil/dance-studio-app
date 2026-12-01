@@ -145,3 +145,74 @@ async def admin_bookings(request: Request):
     finally:
         db.close()
 
+
+@router.get("/clients")
+async def admin_clients(request: Request):
+    db = SessionLocal()
+
+    try:
+        admin = get_admin(request, db)
+
+        if admin is None:
+            return RedirectResponse(
+                url="/login",
+                status_code=303
+            )
+
+        clients = (
+            db.query(User)
+            .filter(User.role == "client")
+            .order_by(User.full_name, User.username)
+            .all()
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="admin/clients.html",
+            context={
+                "user": admin,
+                "clients": clients
+            }
+        )
+
+    finally:
+        db.close()
+
+
+@router.get("/clients/{client_id}")
+async def admin_client_detail(client_id: int, request: Request):
+    db = SessionLocal()
+
+    try:
+        admin = get_admin(request, db)
+
+        if admin is None:
+            return RedirectResponse(
+                url="/login",
+                status_code=303
+            )
+
+        client = db.query(User).filter(
+            User.id == client_id,
+            User.role == "client"
+        ).first()
+
+        if client is None:
+            return RedirectResponse(
+                url="/admin/clients",
+                status_code=303
+            )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="admin/client_detail.html",
+            context={
+                "user": admin,
+                "client": client
+            }
+        )
+
+    finally:
+        db.close()
+
+

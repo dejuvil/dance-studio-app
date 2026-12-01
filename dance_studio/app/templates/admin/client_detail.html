@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', path='css/admin.css') }}">
+
+<section class="admin-dashboard">
+
+    <div class="admin-dashboard__header">
+        <h1>Профиль клиента</h1>
+        <p>Информация о зарегистрированном пользователе</p>
+    </div>
+
+    <a href="/admin/clients" class="admin-back-link">
+        ← Вернуться к списку клиентов
+    </a>
+
+    <div class="admin-client-card">
+
+        <h2>{{ client.full_name or client.username }}</h2>
+
+        <p>
+            <strong>Логин:</strong>
+            {{ client.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ client.email or 'Не указан' }}
+        </p>
+
+        <p>
+            <strong>Телефон:</strong>
+            {{ client.phone or 'Не указан' }}
+        </p>
+
+        <p>
+            <strong>Дата регистрации:</strong>
+            {{ client.created_at.strftime('%d.%m.%Y') if client.created_at else 'Не указана' }}
+        </p>
+
+        <p>
+            <strong>Статус аккаунта:</strong>
+            {{ 'Активен' if client.is_active else 'Неактивен' }}
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

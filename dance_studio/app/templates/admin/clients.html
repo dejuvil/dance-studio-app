@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', path='css/admin.css') }}">
+
+<section class="admin-dashboard">
+
+    <div class="admin-dashboard__header">
+        <h1>Клиенты студии</h1>
+        <p>Список зарегистрированных клиентов</p>
+    </div>
+
+    <a href="/admin" class="admin-back-link">
+        ← Вернуться в панель администратора
+    </a>
+
+    <div class="admin-bookings-list">
+
+        {% if clients %}
+
+            {% for client in clients %}
+
+                <div class="admin-client-card">
+
+                    <h3>
+                        {{ client.full_name or client.username }}
+                    </h3>
+
+                    <p>
+                        Логин: {{ client.username }}
+                    </p>
+
+                    <p>
+                        Телефон: {{ client.phone or 'Не указан' }}
+                    </p>
+
+                    <p>
+                        Email: {{ client.email or 'Не указан' }}
+                    </p>
+
+                    <a href="/admin/clients/{{ client.id }}" class="admin-back-link">
+                        Посмотреть профиль →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Пока нет зарегистрированных клиентов.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
