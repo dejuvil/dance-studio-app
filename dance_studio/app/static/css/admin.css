@@ -1,0 +1,66 @@
+
+/* Административная панель */
+
+.admin-dashboard {
+    width: min(1100px, 90%);
+    margin: 60px auto;
+}
+
+.admin-dashboard__header {
+    margin-bottom: 40px;
+}
+
+.admin-dashboard__header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.admin-dashboard__header p {
+    color: #777;
+    font-size: 16px;
+}
+
+.admin-dashboard__menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.admin-dashboard__card {
+    display: block;
+    padding: 30px;
+    min-height: 150px;
+    background: #fff;
+    border: 1px solid #e8e4e0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    transition: 0.2s ease;
+}
+
+.admin-dashboard__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.admin-dashboard__card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.admin-dashboard__card p {
+    color: #777;
+    line-height: 1.5;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 768px) {
+    .admin-dashboard__menu {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard__header h1 {
+        font-size: 26px;
+    }
+}

@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен">
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен">
+      <change afterPath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,8 +17,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -163,7 +163,14 @@
       <option name="project" value="LOCAL" />
       <updated>1796069635698</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен">
+      <created>1796070767017</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796070767017</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -190,6 +197,7 @@
     <MESSAGE value="Личный кабинет пользователя (вход и выход). Лк администратора неактивен" />
     <MESSAGE value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
     <MESSAGE value="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен" />
-    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен" />
+    <MESSAGE value="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен" />
+    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен" />
   </component>
 </project>

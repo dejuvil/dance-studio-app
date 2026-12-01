@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/admin.css') }}">
+
+<section class="admin-dashboard">
+
+    <div class="admin-dashboard__header">
+        <h1>Панель администратора</h1>
+        <p>Добро пожаловать, {{ user.full_name or user.username }}!</p>
+    </div>
+
+    <div class="admin-dashboard__menu">
+
+        <a href="/admin/bookings" class="admin-dashboard__card">
+            <h2>Записи на занятия</h2>
+            <p>Просмотр клиентов, записавшихся на занятия</p>
+        </a>
+
+        <a href="/admin/clients" class="admin-dashboard__card">
+            <h2>Клиенты</h2>
+            <p>Список зарегистрированных клиентов</p>
+        </a>
+
+        <a href="/admin/clients/create" class="admin-dashboard__card">
+            <h2>Создать аккаунт</h2>
+            <p>Регистрация нового клиента</p>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
