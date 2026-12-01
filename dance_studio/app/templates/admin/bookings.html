@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', path='css/admin.css') }}">
+
+<section class="admin-dashboard">
+
+    <div class="admin-dashboard__header">
+        <h1>Записи на занятия</h1>
+        <p>Просмотр клиентов, записанных на занятия студии</p>
+    </div>
+
+    <a href="/admin" class="admin-back-link">
+        ← Вернуться в панель администратора
+    </a>
+
+    <form method="get" action="/admin/bookings" class="admin-filter">
+
+        <div>
+            <label for="date">Дата занятия</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ selected_date.isoformat() }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="slot_id">Занятие</label>
+
+            <select id="slot_id" name="slot_id">
+                <option value="">Выберите занятие</option>
+
+                {% for lesson in lessons %}
+                    <option
+                        value="{{ lesson.id }}"
+                        {% if request.query_params.get('slot_id') == lesson.id|string %}selected{% endif %}
+                    >
+                        {{ ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'][lesson.day_of_week] }}
+                        — {{ lesson.start_time }}
+                        — {{ lesson.lesson_type.name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit">Показать записи</button>
+
+    </form>
+
+    {% if request.query_params.get('slot_id') %}
+
+        <div class="admin-bookings-list">
+
+            <h2>Записанные клиенты</h2>
+
+            {% if bookings %}
+
+                {% for booking in bookings %}
+
+                    <div class="admin-client-card">
+
+                        <h3>{{ booking.user.full_name or booking.user.username }}</h3>
+
+                        <p>
+                            Телефон:
+                            {{ booking.user.phone or 'Не указан' }}
+                        </p>
+
+                        <p>
+                            Email:
+                            {{ booking.user.email or 'Не указан' }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>На выбранное занятие пока никто не записан.</p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

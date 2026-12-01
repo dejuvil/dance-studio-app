@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен">
-      <change afterPath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dance_studio/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/main.py" afterDir="false" />
+    <list default="true" id="d73be929-f102-49af-ad8b-216153c4bd4a" name="Changes" comment="Лк администратора активен. Функционала у кнопок нет">
+      <change beforePath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/dance_studio/app/routers/admin.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,7 +168,14 @@
       <option name="project" value="LOCAL" />
       <updated>1796070767017</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Лк администратора активен. Функционала у кнопок нет">
+      <created>1796129118173</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796129118173</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -198,6 +203,7 @@
     <MESSAGE value="Личный кабинет пользователя - запись на занятие и отмена записи. Лк администратора неактивен" />
     <MESSAGE value="Личный кабинет пользователя - красивый внешний вид. Лк администратора неактивен" />
     <MESSAGE value="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен" />
-    <option name="LAST_COMMIT_MESSAGE" value="Личный кабинет пользователя - добавила всплывающее окно при отмене занятия. Лк администратора неактивен" />
+    <MESSAGE value="Лк администратора активен. Функционала у кнопок нет" />
+    <option name="LAST_COMMIT_MESSAGE" value="Лк администратора активен. Функционала у кнопок нет" />
   </component>
 </project>

@@ -64,3 +64,104 @@
         font-size: 26px;
     }
 }
+
+
+/* Ссылка возврата */
+
+.admin-back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #555;
+    text-decoration: none;
+}
+
+.admin-back-link:hover {
+    color: #000;
+}
+
+/* Фильтр записей */
+
+.admin-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+    margin-bottom: 35px;
+    background: #fff;
+    border: 1px solid #e8e4e0;
+    border-radius: 12px;
+}
+
+.admin-filter > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-filter label {
+    font-size: 14px;
+    color: #555;
+}
+
+.admin-filter input,
+.admin-filter select {
+    min-width: 220px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.admin-filter button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.admin-filter button:hover {
+    background: #444;
+}
+
+/* Список клиентов */
+
+.admin-bookings-list h2 {
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.admin-client-card {
+    padding: 22px;
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid #e8e4e0;
+    border-radius: 10px;
+}
+
+.admin-client-card h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.admin-client-card p {
+    margin-top: 7px;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .admin-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-filter input,
+    .admin-filter select {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
